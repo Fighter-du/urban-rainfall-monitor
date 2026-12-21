@@ -1,0 +1,22 @@
+{
+  "name": "rainfall-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "城市降雨监测数据管理系统（数据库课程设计）",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "db:reset": "npm run db:reset -w server"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

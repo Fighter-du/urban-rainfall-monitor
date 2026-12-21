@@ -1,0 +1,26 @@
+{
+  "name": "rainfall-monitor-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "城市降雨监测数据管理系统 - 后端服务",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:reset": "node db/init.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.5",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.1"
+  }
+}
