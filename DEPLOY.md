@@ -7,8 +7,10 @@
 ## 1. 创建 MySQL（Sealos 数据库）
 
 1. Sealos 控制台 → 数据库 → MySQL → 创建实例（建议 MySQL 8.x）。**实例名**只能用字母、数字和 `-`，例如 `rainfall-monitor`（不能用下划线）。
-2. 在详情页记录内网地址、端口、用户名、密码、**数据库名**。`DB_NAME` 填详情页显示的数据库名；实例名和数据库名不一定是同一个。
-3. 如果详情页没有可用的业务数据库，或你想用 `rainfall_monitor`：脚本会尝试自动创建；若当前账号没有建库权限，请在实例的 Web 管理入口手动创建数据库（例如 `rainfall_monitor`）。
+2. 打开实例详情页 → “连接信息”，点击眼睛图标显示并记录：Username、Password、内网地址 Host、Port。**新版 Sealos MySQL 的连接信息没有单独的“数据库名”字段**，这是正常的（默认只有系统库）。
+3. `DB_NAME` 请填写 `rainfall_monitor`，由 `scripts/init-db.sh` 自动创建并导入；若当前账号没有建库权限，请在实例的“数据管理”入口手动创建数据库 `rainfall_monitor`（字符集 utf8mb4）后再运行脚本。不要把系统库 `mysql` 填进去。
+
+> 可用区/工作空间：数据库、DevBox 和之后的应用必须在同一个可用区和同名工作空间，内网地址才能互通；跨区请改用外网地址或重新创建。
 
 ## 2. 配置环境变量
 
@@ -18,7 +20,7 @@ cp server/.env.production.example server/.env
 
 重点修改：
 
-- `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD`：Sealos MySQL 详情页信息；应用和数据库都在 Sealos 时优先使用内网地址。`DB_NAME` 填详情页的“数据库名”，不是实例名。
+- `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD`：`DB_HOST`、`DB_PORT`、`DB_USER`、`DB_PASSWORD` 填连接信息里的 Host、Port、Username、Password；`DB_NAME` 固定填 `rainfall_monitor`。应用和数据库都在 Sealos 时优先使用内网地址。
 - `JWT_SECRET`：用 `openssl rand -hex 32` 生成，至少 32 位。
 - `COOKIE_SECURE=true`：HTTPS 下必须为 true（本地 HTTP 开发才用 false）。
 - `NODE_ENV=production`、`PORT=3000`。
