@@ -49,8 +49,8 @@ if [ -z "$DB_HOST" ] || [ -z "$DB_USER" ]; then
   exit 1
 fi
 
-if ! [[ "$DB_NAME" =~ ^[A-Za-z0-9_]+$ ]]; then
-  echo "DB_NAME 只能包含字母、数字和下划线：$DB_NAME" >&2
+if ! [[ "$DB_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
+  echo "DB_NAME 需以字母或数字开头，只能包含字母、数字、下划线和连字符：$DB_NAME" >&2
   exit 1
 fi
 
